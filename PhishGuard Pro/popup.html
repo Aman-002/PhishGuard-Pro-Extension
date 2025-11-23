@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="header-content">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 12l2 2 4-4"/>
+            <path d="M21 12c-1.2 0-3-.6-3-3s1.8-3 3-3 3 .6 3 3-1.8 3-3 3"/>
+            <path d="M3 12c1.2 0 3-.6 3-3s-1.8-3-3-3-3 .6-3 3 1.8 3 3 3"/>
+            <path d="M12 3c0 1.2-.6 3-3 3s-3-1.8-3-3 .6-3 3-3 3 1.8 3 3"/>
+            <path d="M12 21c0-1.2-.6-3-3-3s-3 1.8-3 3 .6 3 3 3 3-1.8 3-3"/>
+          </svg>
+          <span>PhishGuard Pro</span>
+        </div>
+        <div class="status-indicator" id="status-indicator">
+          <div class="status-dot" id="status-dot"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Protection Status -->
+    <div class="protection-status" id="protection-status">
+      <div class="protection-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="protection-text">
+        <h3 id="protection-title">Protection Active</h3>
+        <p id="protection-subtitle">Real-time scanning enabled</p>
+      </div>
+      <button class="toggle-btn disabled" id="toggle-btn">
+        <div class="toggle-slider" id="toggle-slider"></div>
+      </button>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon threats">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 9v4"/>
+            <path d="m12 17 .01 0"/>
+            <path d="M22 12c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2s10 4.5 10 10z"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-number" id="threats-blocked">0</span>
+          <span class="stat-label">Threats Blocked</span>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon scanned">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.29,7 12,12 20.71,7"/>
+            <line x1="12" y1="22" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-number" id="total-scanned">0</span>
+          <span class="stat-label">Sites Scanned</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <button class="action-btn dashboard-btn" id="dashboard-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <p>Protected by PhishGuard Pro</p>
+      <div class="footer-links">
+        <a href="#" id="help-link">Help</a>
+        <span>•</span>
+        <a href="#" id="about-link">About</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./popup.js"></script>
+</body>
+</html>

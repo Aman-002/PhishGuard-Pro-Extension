@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+httpx
+python-whois
+beautifulsoup4
+pydantic
+scikit-learn

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard Pro Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="header-content">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <div>
+            <h1>PhishGuard Pro</h1>
+            <p>Security Dashboard</p>
+          </div>
+        </div>
+        
+        <div class="header-actions">
+          <div class="status-badge" id="status-badge">
+            <div class="status-dot"></div>
+            <span id="status-text">Active</span>
+          </div>
+          
+          <button class="refresh-btn" id="refresh-btn" title="Refresh Data">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="m3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Overview Cards -->
+      <section class="overview-section">
+        <div class="overview-grid">
+          <div class="overview-card threats">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 9v4"/>
+                <path d="m12 17 .01 0"/>
+                <path d="M22 12c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2s10 4.5 10 10z"/>
+              </svg>
+            </div>
+            <div class="card-content">
+              <h3>Threats Blocked</h3>
+              <div class="card-number" id="threats-count">0</div>
+              <div class="card-change positive" id="threats-change">+0 today</div>
+            </div>
+          </div>
+
+          <div class="overview-card scanned">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.29,7 12,12 20.71,7"/>
+                <line x1="12" y1="22" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <div class="card-content">
+              <h3>Sites Scanned</h3>
+              <div class="card-number" id="scanned-count">0</div>
+              <div class="card-change positive" id="scanned-change">+0 today</div>
+            </div>
+          </div>
+
+          <div class="overview-card safe">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12l2 2 4-4"/>
+                <path d="M21 12c-1.2 0-3-.6-3-3s1.8-3 3-3 3 .6 3 3-1.8 3-3 3"/>
+                <path d="M3 12c1.2 0 3-.6 3-3s-1.8-3-3-3-3 .6-3 3 1.8 3 3 3"/>
+                <path d="M12 3c0 1.2-.6 3-3 3s-3-1.8-3-3 .6-3 3-3 3 1.8 3 3"/>
+                <path d="M12 21c0-1.2-.6-3-3-3s-3 1.8-3 3 .6 3 3 3 3-1.8 3-3"/>
+              </svg>
+            </div>
+            <div class="card-content">
+              <h3>Safe Sites</h3>
+              <div class="card-number" id="safe-count">0</div>
+              <div class="card-change positive" id="safe-change">+0 today</div>
+            </div>
+          </div>
+
+          <div class="overview-card protection">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 11v-1a7 7 0 0 0-14 0v1"/>
+                <path d="M5 11a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5z"/>
+              </svg>
+            </div>
+            <div class="card-content">
+              <h3>Protection Rate</h3>
+              <div class="card-number" id="protection-rate">100%</div>
+              <div class="card-change positive">Maximum security</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="charts-section">
+        <div class="charts-grid">
+          <!-- Threat Activity Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Threat Activity</h3>
+              <div class="chart-controls">
+                <select id="threat-period" class="period-select">
+                  <option value="24h">Last 24 Hours</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="30d">Last 30 Days</option>
+                </select>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="threat-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Site Categories -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Site Categories</h3>
+            </div>
+            <div class="chart-container">
+              <div class="category-list" id="category-list">
+                <div class="category-item">
+                  <div class="category-color" style="background: #16a34a;"></div>
+                  <span class="category-name">Safe</span>
+                  <span class="category-count">0</span>
+                </div>
+                <div class="category-item">
+                  <div class="category-color" style="background: #dc2626;"></div>
+                  <span class="category-name">Threats</span>
+                  <span class="category-count">0</span>
+                </div>
+                <div class="category-item">
+                  <div class="category-color" style="background: #d97706;"></div>
+                  <span class="category-name">Suspicious</span>
+                  <span class="category-count">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="activity-section">
+        <div class="activity-card">
+          <div class="activity-header">
+            <h3>Recent Activity</h3>
+            <button class="clear-btn" id="clear-activity">Clear All</button>
+          </div>
+          <div class="activity-list" id="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon safe">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Welcome to PhishGuard Pro!</div>
+                <div class="activity-subtitle">Your protection is now active</div>
+              </div>
+              <div class="activity-time">Just now</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

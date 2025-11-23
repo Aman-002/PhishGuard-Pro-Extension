@@ -1,0 +1,14 @@
+/* PhishGuard Pro Content Styles */
+#phishguard-warning * {
+  box-sizing: border-box;
+}
+
+#phishguard-safe-indicator {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+}
+
+/* Ensure our warning overlay is always on top */
+#phishguard-warning {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+}
